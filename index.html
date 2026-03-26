@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalHabitCalendar</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header class="header">
+  <div class="logo">Local<span class="logo-sep"> &rsaquo; </span><span class="logo-brand">Habit</span>Calendar</div>
+  <nav class="nav">
+    <button class="nav-btn active" id="nav-cal"    onclick="switchView('calendar')">Calendar</button>
+    <button class="nav-btn"        id="nav-habits" onclick="switchView('habits')">Habits</button>
+  </nav>
+  <div class="header-spacer"></div>
+  <button class="header-util-btn backup-btn"  onclick="backupData()" title="Download a backup of all your habit data">&#8681; Backup</button>
+  <button class="header-util-btn restore-btn" onclick="document.getElementById('restore-input').click()" title="Restore from a backup file">&#8679; Restore</button>
+  <input type="file" id="restore-input" accept=".json" style="display:none" onchange="restoreData(event)">
+  <button class="header-add-btn" onclick="openHabitModal()">+ Add Habit</button>
+</header>
+
+<!-- ─── STATS BAR ─── -->
+<div class="stats-bar" id="stats-bar"></div>
+
+<!-- ─── MAIN VIEWS ─── -->
+<div class="main">
+
+  <!-- Calendar View -->
+  <div id="view-cal">
+    <div class="cal-nav">
+      <button class="arrow-btn" onclick="shiftMonth(-1)">&#8592;</button>
+      <button class="arrow-btn" onclick="shiftMonth(1)">&#8594;</button>
+      <div class="month-label" id="month-label"></div>
+      <button class="today-btn" onclick="jumpToday()">Today</button>
+      <div id="cal-filter-bar"></div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+
+  <!-- Habits View -->
+  <div id="view-habits" style="display:none">
+    <div class="habits-view" id="habits-view"></div>
+  </div>
+
+</div>
+
+<!-- ─── DAY MODAL ─── -->
+<div class="overlay" id="day-overlay" onclick="closeDayModal(event)">
+  <div class="modal" id="day-modal">
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-hdr-title" id="day-modal-title"></div>
+        <div class="modal-hdr-sub"   id="day-modal-sub"></div>
+      </div>
+      <button class="close-btn" onclick="document.getElementById('day-overlay').classList.remove('open')">&#10005;</button>
+    </div>
+    <div class="modal-body" id="day-modal-body"></div>
+  </div>
+</div>
+
+<!-- ─── HABIT EDIT MODAL ─── -->
+<div class="overlay" id="habit-overlay" onclick="closeHabitModal(event)">
+  <div class="modal" id="habit-modal" style="max-width:480px">
+    <div class="modal-hdr">
+      <div class="modal-hdr-title" id="habit-modal-title">Add Habit</div>
+      <button class="close-btn" onclick="document.getElementById('habit-overlay').classList.remove('open')">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="h-id">
+      <div class="form-row cols1">
+        <div class="fg">
+          <label>Habit Name</label>
+          <input type="text" id="h-name" placeholder="e.g. Morning Exercise" onkeydown="if(event.key==='Enter') saveHabit()">
+        </div>
+      </div>
+      <div class="form-row cols1">
+        <div class="fg">
+          <label>Color</label>
+          <div class="color-picker" id="h-color-picker"></div>
+          <input type="hidden" id="h-color" value="indigo">
+        </div>
+      </div>
+      <div class="form-row cols1">
+        <div class="fg">
+          <label>Notes <span class="label-opt">(optional)</span></label>
+          <textarea id="h-notes" placeholder="Description or goal for this habit..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-danger" id="h-delete-btn" style="display:none" onclick="deleteHabit()">&#128465; Delete</button>
+        <div style="flex:1"></div>
+        <button class="btn btn-ghost" onclick="document.getElementById('habit-overlay').classList.remove('open')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveHabit()">Save Habit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TOAST ─── -->
+<div id="toast" class="toast"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
